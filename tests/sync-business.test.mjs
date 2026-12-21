@@ -28,7 +28,7 @@ const SCAFFOLD_CLI = join(PLUGIN, "scripts", "scaffold.mjs");
 
 const FILLED = {
   "שם משפטי": 'דנה כהן בע"מ',
-  "השם שהקהל מכיר": "הסטודיו של דנה",
+  "השם שהקהל מכיר": "סטודיו נשימה",
   סוג: 'חברה בע"מ',
   "מספר עוסק / ח.פ.": "515-555-555",
   "רחוב ומספר": "הרצל 5",
@@ -62,7 +62,7 @@ const md = (values) =>
 
 async function fixture(values) {
   const root = await mkdtemp(join(tmpdir(), "sync-"));
-  await scaffoldBusiness(root, { businessName: "הסטודיו של דנה" });
+  await scaffoldBusiness(root, { businessName: "סטודיו נשימה" });
   const page = await scaffoldPage(root, { pageName: "סדנה" });
   await mkdir(join(page, "site"), { recursive: true });
   await writeFile(

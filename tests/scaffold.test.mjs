@@ -18,10 +18,10 @@ const isDir = async (p) => (await stat(p)).isDirectory();
 
 test("scaffoldBusiness creates all dirs and filled templates", async () => {
   const root = await tmp();
-  await scaffoldBusiness(root, { businessName: "הסטודיו של דנה" });
+  await scaffoldBusiness(root, { businessName: "סטודיו נשימה" });
   for (const d of BUSINESS_DIRS) assert.ok(await isDir(join(root, d)), d);
   const claude = await readFile(join(root, "CLAUDE.md"), "utf8");
-  assert.match(claude, /# הסטודיו של דנה/);
+  assert.match(claude, /# סטודיו נשימה/);
   assert.doesNotMatch(claude, /\{\{/);
   assert.equal(await isBusinessRoot(root), true);
 });
@@ -84,14 +84,14 @@ test("existing CLAUDE.md without the marker is kept and gets the marker", async 
   const root = await tmp();
   const original = "# הערות שלי\n\nלא לגעת בשורה הזו.\n";
   await writeFile(join(root, "CLAUDE.md"), original);
-  await scaffoldBusiness(root, { businessName: "הסטודיו של דנה" });
+  await scaffoldBusiness(root, { businessName: "סטודיו נשימה" });
   const after = await readFile(join(root, "CLAUDE.md"), "utf8");
   assert.equal(await isBusinessRoot(root), true);
   assert.ok(after.startsWith(MARKER + "\n\n" + original), after);
   assert.equal(count(after, MARKER), 1);
   assert.match(after, /\n---\n/);
   assert.match(after, /## העסק/);
-  assert.doesNotMatch(after, /# הסטודיו של דנה/);
+  assert.doesNotMatch(after, /# סטודיו נשימה/);
   assert.doesNotMatch(after, /\{\{/);
 });
 
@@ -269,12 +269,12 @@ test("page numbering ignores numbered folders that are not pages", async () => {
 
 test("the business name survives in CLAUDE.md, also when merged into an existing one", async () => {
   const fresh = await tmp();
-  await scaffoldBusiness(fresh, { businessName: "הסטודיו של דנה" });
-  assert.match(await readFile(join(fresh, "CLAUDE.md"), "utf8"), /## העסק\n\n- שם העסק: הסטודיו של דנה\n/);
+  await scaffoldBusiness(fresh, { businessName: "סטודיו נשימה" });
+  assert.match(await readFile(join(fresh, "CLAUDE.md"), "utf8"), /## העסק\n\n- שם העסק: סטודיו נשימה\n/);
   const merged = await tmp();
   await writeFile(join(merged, "CLAUDE.md"), "טקסט משלי\n");
-  await scaffoldBusiness(merged, { businessName: "הסטודיו של דנה" });
-  assert.match(await readFile(join(merged, "CLAUDE.md"), "utf8"), /- שם העסק: הסטודיו של דנה/);
+  await scaffoldBusiness(merged, { businessName: "סטודיו נשימה" });
+  assert.match(await readFile(join(merged, "CLAUDE.md"), "utf8"), /- שם העסק: סטודיו נשימה/);
 });
 
 test("assertNotHomeFolder refuses home, Desktop, Documents and Downloads", async () => {

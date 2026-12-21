@@ -24,7 +24,7 @@ user-invocable: true
 
 ## א. איפה אנחנו
 
-לפי צעד 1 בחוקה: `find-root` (ואם לא נמצאה, `find-below` והודעת "פותחים מחדש"), ואז `node '$SCRIPTS/status.mjs' list '<תיקיית העסק>'` ובחירת הדף.
+לפי צעד 1 בחוקה: `node '$SCRIPTS/scaffold.mjs' locate '<התיקייה הנוכחית>'` (ממשיכים או פותחים מחדש לפי `workHere`), ואז `node '$SCRIPTS/status.mjs' list '<תיקיית העסק>'` ובחירת הדף.
 
 ## ב. תנאי כניסה
 
@@ -37,7 +37,7 @@ user-invocable: true
 ## ג. הקבצים של השלב
 
 1. `node '$SCRIPTS/scaffold.mjs' stage-files '<תיקיית הדף>' brief`. הפקודה מעתיקה את `brief.md` ו-`customer-words.md` לתיקייה `1-brief/` רק אם הם לא שם, ולא דורסת כלום. הפלט: מה נוצר (`created`) ומה כבר היה (`skipped`).
-2. לקרוא: CLAUDE.md של העסק, `brand/voice.md`, `legal/business.md`, `1-brief/brief.md`, `1-brief/customer-words.md`, ואת ההערה של שלב האפיון: `node '$SCRIPTS/status.mjs' show '<תיקיית הדף>'`.
+2. לקרוא: CLAUDE.md של דפי הנחיתה, ואת זה של התיקייה הראשית (`main` בפלט של `locate`), שבו פרטי העסק. יש מוח עסק → גם את הזיכרון והחומרים שלו (לפי "איזה CLAUDE.md, ומה כתוב איפה" בחוקה), `brand/voice.md`, `legal/business.md`, `1-brief/brief.md`, `1-brief/customer-words.md`, ואת ההערה של שלב האפיון: `node '$SCRIPTS/status.mjs' show '<תיקיית הדף>'`.
 
 ## ד. מאיפה ממשיכים
 

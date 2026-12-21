@@ -84,7 +84,7 @@ curl -sS -X POST '<הכתובת>/api/lead' -H 'content-type: application/json' -
 
 ## א. איפה אנחנו
 
-לפי צעד 1 בחוקה: `node '$SCRIPTS/scaffold.mjs' find-root '<התיקייה הנוכחית>'` (ואם לא נמצאה, `find-below` והודעת "פותחים מחדש"), ואז `node '$SCRIPTS/status.mjs' list '<תיקיית העסק>'` ובחירת הדף.
+לפי צעד 1 בחוקה: `node '$SCRIPTS/scaffold.mjs' locate '<התיקייה הנוכחית>'` (ממשיכים או פותחים מחדש לפי `workHere`), ואז `node '$SCRIPTS/status.mjs' list '<תיקיית העסק>'` ובחירת הדף.
 
 ## ב. תנאי כניסה
 
